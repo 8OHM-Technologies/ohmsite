@@ -27,23 +27,93 @@ class LegalRecordController extends Controller
     }
 
     /**
+     * Helper to retrieve cached TargetVanity filters.
+     */
+    protected function getCachedFilters(string|array $targetType, string $cacheKey): array
+    {
+        return Cache::remember("target_vanity:filters:{$cacheKey}", 86400, function () use ($targetType) {
+            $query = TargetVanity::query();
+            if (is_array($targetType)) {
+                $query->whereIn('target_type', $targetType);
+            } else {
+                $query->where('target_type', $targetType);
+            }
+
+            return $query->orderBy('vanity_name')
+                ->get()
+                ->map(fn ($vanity) => [
+                    'target_name' => $vanity->target_name,
+                    'vanity_name' => $vanity->vanity_name,
+                    'target_type' => $vanity->target_type,
+                ])
+                ->all();
+        });
+    }
+
+    /**
+     * Helper to retrieve cached initial total counts for category landing views.
+     */
+    protected function getCategoryInitialTotal(string $category): int
+    {
+        $summary = Cache::get('dataset_summary');
+        if (is_array($summary)) {
+            $keyMap = [
+                'cases' => 'total_cases',
+                'journals' => 'total_journals',
+                'court_rolls' => 'total_court_rolls',
+                'gazettes' => 'total_gazettes',
+            ];
+            if (isset($keyMap[$category]) && isset($summary[$keyMap[$category]])) {
+                return (int) $summary[$keyMap[$category]];
+            }
+        }
+
+        return (int) Cache::remember("legal_records:count:{$category}", 300, function () use ($category) {
+            $isPgsql = DB::connection('pgsql_coeus')->getDriverName() === 'pgsql';
+            $useFunctionalIndex = $isPgsql && ! app()->runningUnitTests();
+
+            $q = DB::connection('pgsql_coeus')->table('scrubbed_records');
+            if ($useFunctionalIndex) {
+                $q->whereRaw('get_scrubbed_record_category(data) = ?', [$category]);
+            } else {
+                $q->join('extracted_records', 'extracted_records.id', '=', 'scrubbed_records.extracted_record_id');
+                if ($category === 'journals') {
+                    $q->where(function ($sub) {
+                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('journals', 'journal')")
+                            ->orWhere('extracted_records.record_type', 'like', '%journal%');
+                    });
+                } elseif ($category === 'court_rolls') {
+                    $q->where(function ($sub) {
+                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('court_rolls', 'other')")
+                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.roll_type') IS NOT NULL")
+                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.rows') IS NOT NULL")
+                            ->orWhere('extracted_records.record_type', 'like', '%roll%');
+                    });
+                } elseif ($category === 'gazettes') {
+                    $q->where(function ($sub) {
+                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('gazettes', 'gaz')")
+                            ->orWhere('extracted_records.record_type', 'like', '%gaz%');
+                    });
+                } else {
+                    $q->where(function ($sub) {
+                        $sub->where('extracted_records.record_type', 'sabinet_ccma')
+                            ->orWhereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) = 'cases'");
+                    });
+                }
+            }
+
+            return $q->count();
+        });
+    }
+
+    /**
      * Display the Case Law & Court Judgments view.
      */
     public function cases(Request $request): InertiaResponse
     {
-        $filters = TargetVanity::where('target_type', 'cases')
-            ->orderBy('vanity_name')
-            ->get()
-            ->map(function ($vanity) {
-                return [
-                    'target_name' => $vanity->target_name,
-                    'vanity_name' => $vanity->vanity_name,
-                    'target_type' => $vanity->target_type,
-                ];
-            });
-
         return Inertia::render('Subscriber/LegalRecords/Cases', [
-            'filters' => $filters,
+            'filters' => $this->getCachedFilters('cases', 'cases'),
+            'initialTotal' => $this->getCategoryInitialTotal('cases'),
         ]);
     }
 
@@ -88,19 +158,9 @@ class LegalRecordController extends Controller
      */
     public function journals(Request $request): InertiaResponse
     {
-        $filters = TargetVanity::where('target_type', 'journals')
-            ->orderBy('vanity_name')
-            ->get()
-            ->map(function ($vanity) {
-                return [
-                    'target_name' => $vanity->target_name,
-                    'vanity_name' => $vanity->vanity_name,
-                    'target_type' => $vanity->target_type,
-                ];
-            });
-
         return Inertia::render('Subscriber/LegalRecords/Journals', [
-            'filters' => $filters,
+            'filters' => $this->getCachedFilters('journals', 'journals'),
+            'initialTotal' => $this->getCategoryInitialTotal('journals'),
         ]);
     }
 
@@ -109,19 +169,9 @@ class LegalRecordController extends Controller
      */
     public function courtRolls(Request $request): InertiaResponse
     {
-        $filters = TargetVanity::whereIn('target_type', ['court_rolls', 'other'])
-            ->orderBy('vanity_name')
-            ->get()
-            ->map(function ($vanity) {
-                return [
-                    'target_name' => $vanity->target_name,
-                    'vanity_name' => $vanity->vanity_name,
-                    'target_type' => $vanity->target_type,
-                ];
-            });
-
         return Inertia::render('Subscriber/LegalRecords/CourtRolls', [
-            'filters' => $filters,
+            'filters' => $this->getCachedFilters(['court_rolls', 'other'], 'court_rolls'),
+            'initialTotal' => $this->getCategoryInitialTotal('court_rolls'),
         ]);
     }
 
@@ -130,19 +180,9 @@ class LegalRecordController extends Controller
      */
     public function gazettes(Request $request): InertiaResponse
     {
-        $filters = TargetVanity::whereIn('target_type', ['gaz', 'gazettes'])
-            ->orderBy('vanity_name')
-            ->get()
-            ->map(function ($vanity) {
-                return [
-                    'target_name' => $vanity->target_name,
-                    'vanity_name' => $vanity->vanity_name,
-                    'target_type' => $vanity->target_type,
-                ];
-            });
-
         return Inertia::render('Subscriber/LegalRecords/Gazettes', [
-            'filters' => $filters,
+            'filters' => $this->getCachedFilters(['gaz', 'gazettes'], 'gazettes'),
+            'initialTotal' => $this->getCategoryInitialTotal('gazettes'),
         ]);
     }
 
@@ -166,7 +206,7 @@ class LegalRecordController extends Controller
         $isPgsql = DB::connection('pgsql_coeus')->getDriverName() === 'pgsql';
 
         $selectData = $isPgsql
-            ? DB::raw("(scrubbed_records.data - 'formatted_text' - 'full_text' - 'content' - 'body' - 'text') as data")
+            ? DB::raw("(scrubbed_records.data - 'formatted_text' - 'full_text' - 'content' - 'body' - 'text' - 'scraped_text' - 'center_content' - 'raw_html' - 'html_content') as data")
             : 'scrubbed_records.data';
 
         $query = DB::connection('pgsql_coeus')->table('scrubbed_records')
@@ -185,14 +225,18 @@ class LegalRecordController extends Controller
 
         $useFunctionalIndex = $isPgsql && ! app()->runningUnitTests();
 
+        // Exclude records flagged for human review from subscriber modules for non-admin users
+        if ($category === 'cases' || in_array($category, ['court_rolls', 'journals', 'gazettes', 'gaz'], true)) {
+            if (! ($user && $user->isAdmin())) {
+                $query->where(function ($q) {
+                    $q->where('extracted_records.requires_human_review', false)
+                        ->orWhereNull('extracted_records.requires_human_review');
+                });
+            }
+        }
+
         // Category filter
         if ($category === 'cases') {
-            // Case law records flagged for human review must never appear in the frontend Case Law module
-            $query->where(function ($q) {
-                $q->where('extracted_records.requires_human_review', false)
-                    ->orWhereNull('extracted_records.requires_human_review');
-            });
-
             // Exclude regulatory enforcement, prudential standards, ombud determinations, and tribunal decisions from Case Law
             $query->whereNotIn('extracted_records.record_type', [
                 'fsca_enforcement_records',
@@ -281,6 +325,8 @@ class LegalRecordController extends Controller
                     } else {
                         $categorySql = "COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category'))";
                         $q->whereRaw("{$categorySql} IN ('court_rolls', 'other')")
+                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.roll_type') IS NOT NULL")
+                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.rows') IS NOT NULL")
                             ->orWhere('extracted_records.record_type', 'like', '%roll%');
                     }
                 });
@@ -371,7 +417,7 @@ class LegalRecordController extends Controller
             'record_type' => $recordType,
             'search' => mb_strtolower($search),
         ]));
-        $total = app()->runningUnitTests()
+        $total = (app()->runningUnitTests() && ! $request->has('_test_cache'))
             ? (clone $query)->count()
             : Cache::remember($countCacheKey, 300, function () use ($query) {
                 return (clone $query)->count();
@@ -439,9 +485,9 @@ class LegalRecordController extends Controller
             'is_pro' => $isPro,
         ]));
 
-        $records = app()->runningUnitTests()
+        $records = (app()->runningUnitTests() && ! $request->has('_test_cache'))
             ? $query->offset($offset)->limit($limit)->get()->map(fn ($row) => $this->formatScrubbedRecord($row, $isPro, false))
-            : Cache::remember($dataCacheKey, 60, function () use ($query, $offset, $limit, $isPro) {
+            : Cache::remember($dataCacheKey, 300, function () use ($query, $offset, $limit, $isPro) {
                 return $query->offset($offset)->limit($limit)->get()->map(fn ($row) => $this->formatScrubbedRecord($row, $isPro, false));
             });
 
@@ -449,7 +495,7 @@ class LegalRecordController extends Controller
             'total' => $total,
             'records' => $records,
             'is_pro' => $isPro,
-        ]);
+        ])->header('Cache-Control', 'private, max-age=60');
     }
 
     /**
@@ -462,8 +508,24 @@ class LegalRecordController extends Controller
         }
 
         $user = auth()->user();
-        $isPro = $user && ($user->isAdmin() || $user->hasLegalProAccess());
+        $isPro = (bool) ($user && ($user->isAdmin() || $user->hasLegalProAccess()));
+        $cacheVersion = (int) Cache::get('legal_records:version', 1);
+        $accessTier = $user && $user->isAdmin() ? 'admin' : ($isPro ? 'pro' : 'standard');
+        $showCacheKey = "legal_records:v{$cacheVersion}:show:{$id}:{$accessTier}";
 
+        $payload = Cache::remember($showCacheKey, 1800, function () use ($id, $isPro, $user) {
+            return $this->fetchRecordDetail($id, $isPro, $user);
+        });
+
+        return response()->json($payload)
+            ->header('Cache-Control', 'private, max-age=300');
+    }
+
+    /**
+     * Resolve and format full detail payload for single record.
+     */
+    protected function fetchRecordDetail(string $id, bool $isPro, ?\App\Models\User $user): array
+    {
         $scrubbed = DB::connection('pgsql_coeus')->table('scrubbed_records')
             ->join('extracted_records', 'extracted_records.id', '=', 'scrubbed_records.extracted_record_id')
             ->where(function ($q) use ($id) {
@@ -503,29 +565,29 @@ class LegalRecordController extends Controller
             }
         }
 
-        if ($scrubbed) {
-            $formatted = $this->formatScrubbedRecord($scrubbed, $isPro, true);
-
-            // Case law records flagged for human review must not appear in the frontend module
-            if ((bool) ($scrubbed->requires_human_review ?? false) && ($formatted['category'] ?? '') === 'cases' && ! ($user && $user->isAdmin())) {
-                abort(404, 'Record is currently undergoing human review and is unavailable.');
-            }
-
-            return response()->json([
-                'id' => (string) $scrubbed->id,
-                'extracted_record_id' => (string) $scrubbed->extracted_record_id,
-                'source_table' => 'scrubbed',
-                'record_type' => $scrubbed->record_type,
-                'document_date' => $formatted['document_date'] ?? null,
-                'source_url' => $formatted['source_url'] ?? null,
-                'requires_human_review' => (bool) ($scrubbed->requires_human_review ?? false),
-                'review_reason' => $scrubbed->review_reason ?? null,
-                'is_pro' => $isPro,
-                'data' => $formatted,
-            ]);
+        if (! $scrubbed) {
+            abort(404, 'Record not found in scrubbed records.');
         }
 
-        abort(404, 'Record not found in scrubbed records.');
+        $formatted = $this->formatScrubbedRecord($scrubbed, $isPro, true);
+
+        // Case law records flagged for human review must not appear in the frontend module
+        if ((bool) ($scrubbed->requires_human_review ?? false) && ($formatted['category'] ?? '') === 'cases' && ! ($user && $user->isAdmin())) {
+            abort(404, 'Record is currently undergoing human review and is unavailable.');
+        }
+
+        return [
+            'id' => (string) $scrubbed->id,
+            'extracted_record_id' => (string) $scrubbed->extracted_record_id,
+            'source_table' => 'scrubbed',
+            'record_type' => $scrubbed->record_type,
+            'document_date' => $formatted['document_date'] ?? null,
+            'source_url' => $formatted['source_url'] ?? null,
+            'requires_human_review' => (bool) ($scrubbed->requires_human_review ?? false),
+            'review_reason' => $scrubbed->review_reason ?? null,
+            'is_pro' => $isPro,
+            'data' => $formatted,
+        ];
     }
 
     /**
@@ -573,6 +635,12 @@ class LegalRecordController extends Controller
         } else {
             Cache::increment('legal_records:version');
         }
+
+        Cache::forget('legal_records:count:court_rolls');
+        Cache::forget('legal_records:count:journals');
+        Cache::forget('legal_records:count:gazettes');
+        Cache::forget('legal_records:count:cases');
+        Cache::forget('dataset_summary');
 
         return response()->json([
             'success' => true,
@@ -903,7 +971,7 @@ class LegalRecordController extends Controller
             'presiding_judge' => $presidingJudge,
             'courtroom' => $courtroom,
             'total_matters' => $totalMatters,
-            'rows' => $rows,
+            'rows' => $isDetail ? $rows : (count($rows) > 3 ? array_slice($rows, 0, 3) : $rows),
             'jurisdiction' => $jurisdiction,
             'gazette_type' => $gazetteType,
             'gazette_number' => $gazetteNumber,

@@ -30,7 +30,7 @@ class InitialSeeder extends Seeder
         User::firstOrCreate(['email' => 'client@8ohm.co.za'], [
             'first_name' => 'Test',
             'last_name' => 'Client',
-            'password' => Hash::make('password'),
+            'password' => Hash::make(env('CLIENT_PASSWORD')),
             'role' => 'customer',
         ]);
 
@@ -38,7 +38,7 @@ class InitialSeeder extends Seeder
         User::firstOrCreate(['email' => 'subscriber@8ohm.co.za'], [
             'first_name' => 'Test',
             'last_name' => 'Subscriber',
-            'password' => Hash::make('password'),
+            'password' => Hash::make(env('SUBSCRIBER_PASSWORD')),
             'role' => 'customer',
         ]);
 
@@ -46,7 +46,7 @@ class InitialSeeder extends Seeder
         User::firstOrCreate(['email' => 'pipeline@8ohm.co.za'], [
             'first_name' => 'Test',
             'last_name' => 'Pipeline',
-            'password' => Hash::make('password'),
+            'password' => Hash::make(env('PIPELINE_PASSWORD')),
             'role' => 'customer',
         ]);
 

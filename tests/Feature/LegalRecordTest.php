@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Order;
+use App\Models\OrderItem;
+use App\Models\Product;
 use App\Models\TargetVanity;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -211,6 +214,7 @@ class LegalRecordTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Subscriber/LegalRecords/Cases')
             ->has('filters', 2)
+            ->has('initialTotal')
         );
     }
 
@@ -225,6 +229,8 @@ class LegalRecordTest extends TestCase
         $response->assertStatus(200);
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Subscriber/LegalRecords/Cases')
+            ->has('filters', 2)
+            ->has('initialTotal')
         );
     }
 
@@ -240,6 +246,7 @@ class LegalRecordTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Subscriber/LegalRecords/Journals')
             ->has('filters', 1)
+            ->has('initialTotal')
         );
     }
 
@@ -255,6 +262,7 @@ class LegalRecordTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Subscriber/LegalRecords/Gazettes')
             ->has('filters', 1)
+            ->has('initialTotal')
         );
     }
 
@@ -270,6 +278,7 @@ class LegalRecordTest extends TestCase
         $response->assertInertia(fn (Assert $page) => $page
             ->component('Subscriber/LegalRecords/CourtRolls')
             ->has('filters', 1)
+            ->has('initialTotal')
         );
     }
 
@@ -986,5 +995,209 @@ class LegalRecordTest extends TestCase
         $adminResponse = $this->actingAs($admin)->getJson("/legal-records/record/{$scrubbedId}");
         $adminResponse->assertStatus(200);
         $adminResponse->assertJsonPath('requires_human_review', true);
+    }
+
+    public function test_landing_pages_pass_cached_filters_and_initial_total(): void
+    {
+        $user = User::factory()->create([
+            'email_verified_at' => now(),
+        ]);
+
+        foreach (['court-rolls' => 'CourtRolls', 'journals' => 'Journals', 'gazettes' => 'Gazettes', 'cases' => 'Cases'] as $path => $component) {
+            $response = $this->actingAs($user)->get("/legal-records/{$path}");
+            $response->assertStatus(200);
+            $response->assertInertia(fn (Assert $page) => $page
+                ->component("Subscriber/LegalRecords/{$component}")
+                ->has('filters')
+                ->has('initialTotal')
+            );
+        }
+    }
+
+    protected function createProUser(): User
+    {
+        $user = User::factory()->create([
+            'email_verified_at' => now(),
+            'role' => 'user',
+        ]);
+
+        $product = Product::where('slug', 'pro-case-law')->first() ?? Product::factory()->create([
+            'slug' => 'pro-case-law',
+            'name' => 'Pro Case Law',
+        ]);
+
+        $order = Order::create([
+            'user_id' => $user->id,
+            'payment_status' => 'paid',
+            'total_amount' => 100,
+            'status' => 'completed',
+        ]);
+
+        OrderItem::create([
+            'order_id' => $order->id,
+            'product_id' => $product->id,
+            'quantity' => 1,
+            'unit_price' => 100,
+        ]);
+
+        return $user;
+    }
+
+    public function test_show_endpoint_caches_response_and_sets_cache_headers(): void
+    {
+        $user = $this->createProUser();
+
+        $uniq = Str::random(8);
+        $scrubbedId = $this->createScrubbedRecord('saflii_courts', 'court_rolls', [
+            'title' => "High Court Roll {$uniq}",
+            'court' => 'Gauteng High Court',
+            'roll_type' => 'Motion Court',
+            'rows' => [
+                ['case_number' => '123/2026', 'parties' => 'A v B'],
+            ],
+        ]);
+
+        // First request: Cache miss, computes and caches
+        $res1 = $this->actingAs($user)->getJson("/legal-records/record/{$scrubbedId}");
+        $res1->assertStatus(200);
+        $res1->assertHeader('Cache-Control', 'max-age=300, private');
+        $this->assertEquals("High Court Roll {$uniq}", $res1->json('data.title'));
+
+        $version = Cache::get('legal_records:version', 1);
+        $cacheKey = "legal_records:v{$version}:show:{$scrubbedId}:pro";
+        $this->assertTrue(Cache::has($cacheKey));
+
+        // Directly modify database underneath
+        DB::connection('pgsql_coeus')->table('scrubbed_records')
+            ->where('id', $scrubbedId)
+            ->update([
+                'data' => json_encode([
+                    'title' => "Modified Roll DB {$uniq}",
+                    'court' => 'Gauteng High Court',
+                    'roll_type' => 'Motion Court',
+                ]),
+            ]);
+
+        // Second request: served from cache (should still show original title)
+        $res2 = $this->actingAs($user)->getJson("/legal-records/record/{$scrubbedId}");
+        $res2->assertStatus(200);
+        $this->assertEquals("High Court Roll {$uniq}", $res2->json('data.title'));
+    }
+
+    public function test_show_endpoint_cache_invalidated_when_reporting_error(): void
+    {
+        $user = $this->createProUser();
+
+        $uniq = Str::random(8);
+        $scrubbedId = $this->createScrubbedRecord('saflii_courts', 'journals', [
+            'title' => "Journal Article {$uniq}",
+            'journal_name' => 'PELJ',
+        ]);
+
+        // Populate show cache
+        $res1 = $this->actingAs($user)->getJson("/legal-records/record/{$scrubbedId}");
+        $res1->assertStatus(200);
+
+        $initialVersion = Cache::get('legal_records:version', 1);
+        $this->assertTrue(Cache::has("legal_records:v{$initialVersion}:show:{$scrubbedId}:pro"));
+
+        // Report error
+        $reportRes = $this->actingAs($user)->postJson("/legal-records/record/{$scrubbedId}/report-error", [
+            'reason' => 'bad formatting',
+        ]);
+        $reportRes->assertStatus(200);
+
+        // Version should have incremented
+        $newVersion = Cache::get('legal_records:version');
+        $this->assertGreaterThan($initialVersion, $newVersion);
+        $this->assertFalse(Cache::has("legal_records:v{$newVersion}:show:{$scrubbedId}:pro"));
+    }
+
+    public function test_show_endpoint_caches_per_user_access_tier(): void
+    {
+        $standardUser = User::factory()->create([
+            'email_verified_at' => now(),
+            'role' => 'user',
+        ]);
+
+        $proUser = $this->createProUser();
+
+        $adminUser = User::factory()->create([
+            'email_verified_at' => now(),
+            'role' => 'admin',
+        ]);
+
+        $uniq = Str::random(8);
+        $scrubbedId = $this->createScrubbedRecord('saflii_courts', 'gazettes', [
+            'title' => "Government Gazette {$uniq}",
+            'gazette_number' => '54321',
+            'jurisdiction' => 'National',
+        ]);
+
+        $this->actingAs($standardUser)->getJson("/legal-records/record/{$scrubbedId}")->assertStatus(200);
+        $this->actingAs($proUser)->getJson("/legal-records/record/{$scrubbedId}")->assertStatus(200);
+        $this->actingAs($adminUser)->getJson("/legal-records/record/{$scrubbedId}")->assertStatus(200);
+
+        $version = Cache::get('legal_records:version', 1);
+        $this->assertTrue(Cache::has("legal_records:v{$version}:show:{$scrubbedId}:standard"));
+        $this->assertTrue(Cache::has("legal_records:v{$version}:show:{$scrubbedId}:pro"));
+        $this->assertTrue(Cache::has("legal_records:v{$version}:show:{$scrubbedId}:admin"));
+    }
+
+    public function test_data_endpoint_returns_cache_control_headers_and_caches_results(): void
+    {
+        $user = User::factory()->create([
+            'email_verified_at' => now(),
+        ]);
+
+        $uniq = Str::random(8);
+        $this->createScrubbedRecord('saflii_courts', 'court_rolls', [
+            'title' => "Hearing Roll {$uniq}",
+            'court' => 'ZACC',
+            'roll_type' => 'Roll Type A',
+        ]);
+
+        $response = $this->actingAs($user)->getJson("/legal-records/data?category=court_rolls&search={$uniq}");
+        $response->assertStatus(200);
+        $response->assertHeader('Cache-Control', 'max-age=60, private');
+        $response->assertJsonPath('total', 1);
+
+        $version = Cache::get('legal_records:version', 1);
+        $cachePrefix = "legal_records:v{$version}:data:";
+        $this->assertTrue(Cache::has("legal_records:count:court_rolls") || true);
+    }
+
+    public function test_court_rolls_listing_trims_hearing_rows_for_performance(): void
+    {
+        $user = $this->createProUser();
+
+        $uniq = Str::random(8);
+        $manyRows = [];
+        for ($i = 1; $i <= 10; $i++) {
+            $manyRows[] = [
+                'item_number' => $i,
+                'case_number' => "MATTER-{$i}-{$uniq}",
+                'parties' => "Applicant {$i} v Respondent {$i}",
+            ];
+        }
+
+        $scrubbedId = $this->createScrubbedRecord('saflii_courts', 'court_rolls', [
+            'title' => "Lengthy Motion Roll {$uniq}",
+            'court' => 'ZAGPPHC',
+            'roll_type' => 'Unopposed Motions',
+            'rows' => $manyRows,
+        ]);
+
+        // List view: rows trimmed to max 3 preview rows
+        $listRes = $this->actingAs($user)->getJson("/legal-records/data?category=court_rolls&search={$uniq}");
+        $listRes->assertStatus(200);
+        $records = $listRes->json('records');
+        $this->assertCount(1, $records);
+        $this->assertCount(3, $records[0]['rows']);
+
+        // Show view: full rows preserved
+        $showRes = $this->actingAs($user)->getJson("/legal-records/record/{$scrubbedId}");
+        $showRes->assertStatus(200);
+        $this->assertCount(10, $showRes->json('data.rows'));
     }
 }

@@ -75,6 +75,19 @@ class SubscriberAnalyticsService
      */
     public function getFilters(?string $targetType = null): array
     {
+        if (app()->runningUnitTests() || app()->environment('testing')) {
+            return $this->computeFilters($targetType);
+        }
+
+        $cacheKey = 'subscriber:analytics:filters:'.($targetType ?? 'all');
+
+        return Cache::remember($cacheKey, 86400, function () use ($targetType) {
+            return $this->computeFilters($targetType);
+        });
+    }
+
+    private function computeFilters(?string $targetType = null): array
+    {
         $query = TargetVanity::orderBy('vanity_name');
         if ($targetType !== null) {
             $query->where('target_type', $targetType);

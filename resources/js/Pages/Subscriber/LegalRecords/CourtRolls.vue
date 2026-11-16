@@ -55,6 +55,7 @@ interface FilterItem {
 
 const props = defineProps<{
   filters: FilterItem[];
+  initialTotal?: number;
 }>();
 
 // Dynamic Layout Selection based on User Role (Admin vs Subscriber)
@@ -90,7 +91,7 @@ interface RecordSummary {
 
 const records = ref<RecordSummary[]>([]);
 const selectedRecords = ref<RecordSummary[]>([]);
-const totalRecords = ref(0);
+const totalRecords = ref(props.initialTotal || 0);
 const loading = ref(false);
 const batchReviewLoading = ref(false);
 const batchSuccessMessage = ref('');
@@ -320,10 +321,18 @@ const setRecordType = (type: string) => {
   loadLazyRecords();
 };
 
+const detailCache = new Map<string, any>();
+
 const viewRecordDetail = async (record: RecordSummary) => {
   detailModalVisible.value = true;
-  detailLoading.value = true;
   selectedDetail.value = null;
+
+  if (detailCache.has(record.id)) {
+    selectedDetail.value = detailCache.get(record.id);
+    return;
+  }
+
+  detailLoading.value = true;
 
   try {
     const response = await axios.get(`/legal-records/record/${record.id}`, {
@@ -331,6 +340,7 @@ const viewRecordDetail = async (record: RecordSummary) => {
         source_table: record.source_table
       }
     });
+    detailCache.set(record.id, response.data);
     selectedDetail.value = response.data;
   } catch (error) {
     console.error('Failed to load court roll details:', error);
@@ -354,6 +364,7 @@ const batchMarkForReview = async (requiresReview = true) => {
     });
 
     const affectedIds = new Set(ids);
+    ids.forEach(id => detailCache.delete(id));
     if (requiresReview) {
       records.value = records.value.filter(r => !affectedIds.has(r.id) && (!r.extracted_record_id || !affectedIds.has(r.extracted_record_id)));
       totalRecords.value = Math.max(0, totalRecords.value - affectedIds.size);
@@ -378,6 +389,7 @@ const batchMarkForReview = async (requiresReview = true) => {
 };
 
 const handleReviewUpdated = (payload: { id: string; requires_human_review: boolean }) => {
+  detailCache.delete(payload.id);
   if (payload.requires_human_review) {
     records.value = records.value.filter(r => r.id !== payload.id && r.extracted_record_id !== payload.id);
     totalRecords.value = Math.max(0, totalRecords.value - 1);
