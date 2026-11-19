@@ -56,7 +56,7 @@ class SubscriberAnalyticsService
      */
     public static function formatCourtName(?string $court): string
     {
-        if (! $court) {
+        if (!$court) {
             return '';
         }
         $cTrim = trim($court);
@@ -79,7 +79,7 @@ class SubscriberAnalyticsService
             return $this->computeFilters($targetType);
         }
 
-        $cacheKey = 'subscriber:analytics:filters:'.($targetType ?? 'all');
+        $cacheKey = 'subscriber:analytics:filters:' . ($targetType ?? 'all');
 
         return Cache::remember($cacheKey, 86400, function () use ($targetType) {
             return $this->computeFilters($targetType);
@@ -94,7 +94,7 @@ class SubscriberAnalyticsService
         }
 
         return $query->get()
-            ->map(fn ($v) => [
+            ->map(fn($v) => [
                 'target_name' => $v->target_name,
                 'vanity_name' => $v->vanity_name,
                 'target_type' => $v->target_type,
@@ -114,7 +114,7 @@ class SubscriberAnalyticsService
             return $this->computeSafliiCourtsPayload($filters);
         }
 
-        $cacheKey = 'subscriber:analytics:saflii:'.md5(serialize($filters));
+        $cacheKey = 'subscriber:analytics:saflii:' . md5(serialize($filters));
 
         return Cache::remember($cacheKey, 900, function () use ($filters) {
             return $this->computeSafliiCourtsPayload($filters);
@@ -154,14 +154,14 @@ class SubscriberAnalyticsService
                 $meta = is_array($payload['metadata'] ?? null) ? $payload['metadata'] : [];
 
                 $judges = $ext['judges'] ?? $payload['judges'] ?? [];
-                if (! is_array($judges)) {
+                if (!is_array($judges)) {
                     $judges = $judges ? [$judges] : [];
                 }
                 // Filter out generic placeholder strings
-                $judges = array_values(array_filter($judges, fn ($j) => ! empty($j) && ! str_starts_with((string) $j, '[Not explicitly')));
+                $judges = array_values(array_filter($judges, fn($j) => !empty($j) && !str_starts_with((string) $j, '[Not explicitly')));
 
                 $precedents = $ext['precedents_cited'] ?? $payload['precedents_cited'] ?? [];
-                if (! is_array($precedents)) {
+                if (!is_array($precedents)) {
                     $precedents = [];
                 }
 
@@ -180,10 +180,10 @@ class SubscriberAnalyticsService
                 }
 
                 $keywords = $ext['keywords'] ?? $payload['keywords'] ?? [];
-                if (! is_array($keywords)) {
+                if (!is_array($keywords)) {
                     $keywords = is_string($keywords) ? array_map('trim', explode(',', $keywords)) : [];
                 }
-                $keywords = array_values(array_filter($keywords, fn ($k) => ! empty($k)));
+                $keywords = array_values(array_filter($keywords, fn($k) => !empty($k)));
                 if (empty($keywords)) {
                     $targetUpper = strtoupper((string) ($rec->target_name ?? ''));
                     if ($targetUpper === 'ZACAC' || stripos((string) $rec->court, 'competition') !== false) {
@@ -224,8 +224,14 @@ class SubscriberAnalyticsService
             try {
                 $scrubbedRecords = ScrubbedRecord::query()
                     ->join('extracted_records', 'scrubbed_records.extracted_record_id', '=', 'extracted_records.id')
-                    ->whereRaw("extracted_records.data->>'category' = 'cases'")
-                    ->select('scrubbed_records.id', 'scrubbed_records.extracted_record_id', 'scrubbed_records.data', 'extracted_records.record_type', 'extracted_records.source_url as ext_source_url')
+                    ->where('extracted_records.data->category', 'cases')
+                    ->select([
+                        'scrubbed_records.id',
+                        'scrubbed_records.extracted_record_id',
+                        'scrubbed_records.data',
+                        'extracted_records.record_type',
+                        'extracted_records.source_url as ext_source_url',
+                    ])
                     ->limit(500)
                     ->get();
 
@@ -235,13 +241,13 @@ class SubscriberAnalyticsService
                     $meta = is_array($payload['metadata'] ?? null) ? $payload['metadata'] : [];
 
                     $judges = $ext['judges'] ?? $payload['judges'] ?? [];
-                    if (! is_array($judges)) {
+                    if (!is_array($judges)) {
                         $judges = $judges ? [$judges] : [];
                     }
-                    $judges = array_values(array_filter($judges, fn ($j) => ! empty($j) && ! str_starts_with((string) $j, '[Not explicitly')));
+                    $judges = array_values(array_filter($judges, fn($j) => !empty($j) && !str_starts_with((string) $j, '[Not explicitly')));
 
                     $precedents = $ext['precedents_cited'] ?? $payload['precedents_cited'] ?? [];
-                    if (! is_array($precedents)) {
+                    if (!is_array($precedents)) {
                         $precedents = [];
                     }
 
@@ -260,10 +266,10 @@ class SubscriberAnalyticsService
                     }
 
                     $keywords = $ext['keywords'] ?? [];
-                    if (! is_array($keywords)) {
+                    if (!is_array($keywords)) {
                         $keywords = is_string($keywords) ? array_map('trim', explode(',', $keywords)) : [];
                     }
-                    $keywords = array_values(array_filter($keywords, fn ($k) => ! empty($k)));
+                    $keywords = array_values(array_filter($keywords, fn($k) => !empty($k)));
                     if (empty($keywords)) {
                         $keywords = ['Constitutional Law', 'Appellate Jurisprudence', 'Bill of Rights'];
                     }
@@ -318,18 +324,18 @@ class SubscriberAnalyticsService
                         }
                     }
                     $judges = $item['judges'] ?? [];
-                    if (! is_array($judges)) {
+                    if (!is_array($judges)) {
                         $judges = $judges ? [$judges] : [];
                     }
-                    $judges = array_values(array_filter($judges, fn ($j) => ! empty($j) && ! str_starts_with((string) $j, '[Not explicitly')));
+                    $judges = array_values(array_filter($judges, fn($j) => !empty($j) && !str_starts_with((string) $j, '[Not explicitly')));
 
                     $precedents = $item['precedents_cited'] ?? [];
-                    if (! is_array($precedents)) {
+                    if (!is_array($precedents)) {
                         $precedents = [];
                     }
 
                     $keywords = $item['keywords'] ?? ['Jurisprudence', 'Constitutional Law'];
-                    if (! is_array($keywords)) {
+                    if (!is_array($keywords)) {
                         $keywords = is_string($keywords) ? array_map('trim', explode(',', $keywords)) : [];
                     }
 
@@ -420,17 +426,17 @@ class SubscriberAnalyticsService
                     || (stripos(self::formatCourtName($itemCourt), $standardCourt) !== false)
                     || (stripos(self::formatCourtName($itemTarget), $standardCourt) !== false);
 
-                if (! $matches) {
+                if (!$matches) {
                     return false;
                 }
             }
             if ($judgeFilter !== 'All') {
-                if (! in_array($judgeFilter, $item['judges'], true)) {
+                if (!in_array($judgeFilter, $item['judges'], true)) {
                     return false;
                 }
             }
             if ($yearFilter !== 'All') {
-                if (! $item['document_date'] || ! str_starts_with((string) $item['document_date'], $yearFilter)) {
+                if (!$item['document_date'] || !str_starts_with((string) $item['document_date'], $yearFilter)) {
                     return false;
                 }
             }
@@ -443,14 +449,14 @@ class SubscriberAnalyticsService
             if ($searchFilter !== '') {
                 $needle = strtolower($searchFilter);
                 $haystack = strtolower(
-                    $item['title'].' '.
-                    $item['case_number'].' '.
-                    $item['applicant'].' '.
-                    $item['respondent'].' '.
-                    ($item['summary'] ?? '').' '.
-                    ($item['ratio_decidendi'] ?? '').' '.
-                    ($item['order'] ?? '').' '.
-                    implode(' ', $item['judges']).' '.
+                    $item['title'] . ' ' .
+                    $item['case_number'] . ' ' .
+                    $item['applicant'] . ' ' .
+                    $item['respondent'] . ' ' .
+                    ($item['summary'] ?? '') . ' ' .
+                    ($item['ratio_decidendi'] ?? '') . ' ' .
+                    ($item['order'] ?? '') . ' ' .
+                    implode(' ', $item['judges']) . ' ' .
                     implode(' ', $item['keywords'])
                 );
                 if (strpos($haystack, $needle) === false) {
@@ -518,7 +524,7 @@ class SubscriberAnalyticsService
             foreach ($item['precedents_cited'] as $prec) {
                 $cName = trim((string) ($prec['raw_citation'] ?? $prec['case_name'] ?? $prec['case_name_citation'] ?? ''));
                 if ($cName) {
-                    if (! isset($precedentsFrequency[$cName])) {
+                    if (!isset($precedentsFrequency[$cName])) {
                         $precedentsFrequency[$cName] = [
                             'citation' => $cName,
                             'count' => 0,
@@ -562,7 +568,7 @@ class SubscriberAnalyticsService
             if ($item['document_date']) {
                 $yr = substr((string) $item['document_date'], 0, 4);
                 if ($yr) {
-                    if (! isset($yearsData[$yr])) {
+                    if (!isset($yearsData[$yr])) {
                         $yearsData[$yr] = ['count' => 0, 'duration_sum' => 0, 'duration_count' => 0];
                     }
                     $yearsData[$yr]['count']++;
@@ -587,7 +593,7 @@ class SubscriberAnalyticsService
 
             foreach ($jList as $j) {
                 $allJudges[$j] = true;
-                if (! isset($judgeStats[$j])) {
+                if (!isset($judgeStats[$j])) {
                     $judgeStats[$j] = ['name' => $j, 'cases_count' => 0, 'precedents_sum' => 0];
                 }
                 $judgeStats[$j]['cases_count']++;
@@ -597,18 +603,18 @@ class SubscriberAnalyticsService
 
         ksort($yearsData);
         $timelineYears = array_keys($yearsData);
-        $timelineCounts = array_map(fn ($d) => $d['count'], array_values($yearsData));
+        $timelineCounts = array_map(fn($d) => $d['count'], array_values($yearsData));
         $timelineDurations = array_map(
-            fn ($d) => $d['duration_count'] > 0 ? round($d['duration_sum'] / $d['duration_count'], 1) : 0,
+            fn($d) => $d['duration_count'] > 0 ? round($d['duration_sum'] / $d['duration_count'], 1) : 0,
             array_values($yearsData)
         );
 
         // Top cited authorities sorted by count desc
-        uasort($precedentsFrequency, fn ($a, $b) => $b['count'] <=> $a['count']);
+        uasort($precedentsFrequency, fn($a, $b) => $b['count'] <=> $a['count']);
         $topCited = array_values(array_slice($precedentsFrequency, 0, 15));
 
         // Top judges sorted by cases_count desc
-        uasort($judgeStats, fn ($a, $b) => $b['cases_count'] <=> $a['cases_count']);
+        uasort($judgeStats, fn($a, $b) => $b['cases_count'] <=> $a['cases_count']);
         $topJudges = array_map(function ($j) {
             return [
                 'name' => $j['name'],
@@ -698,7 +704,7 @@ class SubscriberAnalyticsService
             return $this->computeCcmaPayload($filters);
         }
 
-        $cacheKey = 'subscriber:analytics:ccma:'.md5(serialize($filters));
+        $cacheKey = 'subscriber:analytics:ccma:' . md5(serialize($filters));
 
         return Cache::remember($cacheKey, 900, function () use ($filters) {
             return $this->computeCcmaPayload($filters);
@@ -791,14 +797,14 @@ class SubscriberAnalyticsService
 
         // Apply category filter post-mapping
         if ($category !== 'All') {
-            $rows = $rows->filter(fn ($r) => $r['category'] === $category)->values();
+            $rows = $rows->filter(fn($r) => $r['category'] === $category)->values();
         }
 
         // Build unique filter option lists from full (unfiltered) dataset
         $allRows = CcmaAnalytics::select(['court_location', 'employer', 'award_date', 'reason_for_dismissal'])->get();
 
-        $provinces = $allRows->map(fn ($r) => $this->parseProvince($r->court_location))->filter()->unique()->sort()->values()->all();
-        $employers = $allRows->map(fn ($r) => $r->employer)->filter()->unique()->sort()->values()->all();
+        $provinces = $allRows->map(fn($r) => $this->parseProvince($r->court_location))->filter()->unique()->sort()->values()->all();
+        $employers = $allRows->map(fn($r) => $r->employer)->filter()->unique()->sort()->values()->all();
         $months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
         return [
@@ -823,7 +829,7 @@ class SubscriberAnalyticsService
             return $this->computeLegalPayload($targetName);
         }
 
-        $cacheKey = 'subscriber:analytics:legal:'.md5($targetName);
+        $cacheKey = 'subscriber:analytics:legal:' . md5($targetName);
 
         return Cache::remember($cacheKey, 900, function () use ($targetName) {
             return $this->computeLegalPayload($targetName);
@@ -886,7 +892,7 @@ class SubscriberAnalyticsService
         }
         arsort($courtCounts);
         $topCourts = array_map(
-            fn ($court, $count) => ['court' => $court, 'count' => $count],
+            fn($court, $count) => ['court' => $court, 'count' => $count],
             array_keys(array_slice($courtCounts, 0, 10, true)),
             array_values(array_slice($courtCounts, 0, 10, true))
         );

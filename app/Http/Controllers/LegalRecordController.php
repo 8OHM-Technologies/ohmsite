@@ -77,27 +77,32 @@ class LegalRecordController extends Controller
                 $q->whereRaw('get_scrubbed_record_category(data) = ?', [$category]);
             } else {
                 $q->join('extracted_records', 'extracted_records.id', '=', 'scrubbed_records.extracted_record_id');
+
+                $categorySql = $isPgsql
+                    ? "COALESCE(scrubbed_records.data->'extracted_data'->>'category', scrubbed_records.data->'metadata'->>'category', scrubbed_records.data->>'category', extracted_records.data->>'category')"
+                    : "COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category'))";
+
                 if ($category === 'journals') {
-                    $q->where(function ($sub) {
-                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('journals', 'journal')")
+                    $q->where(function ($sub) use ($categorySql) {
+                        $sub->whereRaw("{$categorySql} IN ('journals', 'journal')")
                             ->orWhere('extracted_records.record_type', 'like', '%journal%');
                     });
                 } elseif ($category === 'court_rolls') {
-                    $q->where(function ($sub) {
-                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('court_rolls', 'other')")
-                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.roll_type') IS NOT NULL")
-                            ->orWhereRaw("json_extract(scrubbed_records.data, '$.rows') IS NOT NULL")
+                    $q->where(function ($sub) use ($categorySql, $isPgsql) {
+                        $sub->whereRaw("{$categorySql} IN ('court_rolls', 'other')")
+                            ->orWhereRaw($isPgsql ? "jsonb_exists(scrubbed_records.data, 'roll_type')" : "json_extract(scrubbed_records.data, '$.roll_type') IS NOT NULL")
+                            ->orWhereRaw($isPgsql ? "jsonb_exists(scrubbed_records.data, 'rows')" : "json_extract(scrubbed_records.data, '$.rows') IS NOT NULL")
                             ->orWhere('extracted_records.record_type', 'like', '%roll%');
                     });
                 } elseif ($category === 'gazettes') {
-                    $q->where(function ($sub) {
-                        $sub->whereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) IN ('gazettes', 'gaz')")
+                    $q->where(function ($sub) use ($categorySql) {
+                        $sub->whereRaw("{$categorySql} IN ('gazettes', 'gaz')")
                             ->orWhere('extracted_records.record_type', 'like', '%gaz%');
                     });
                 } else {
-                    $q->where(function ($sub) {
+                    $q->where(function ($sub) use ($categorySql) {
                         $sub->where('extracted_records.record_type', 'sabinet_ccma')
-                            ->orWhereRaw("COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category')) = 'cases'");
+                            ->orWhereRaw("{$categorySql} = 'cases'");
                     });
                 }
             }

@@ -75,6 +75,7 @@ class LegalRecordReviewController extends Controller
             ]);
 
         // Category filter
+        // Category filter
         if ($category === 'cases') {
             $query->where(function ($q) use ($isPgsql) {
                 if ($isPgsql) {
@@ -92,14 +93,23 @@ class LegalRecordReviewController extends Controller
             $query->where(function ($q) use ($isPgsql) {
                 if ($isPgsql) {
                     $categorySql = "COALESCE(scrubbed_records.data->'extracted_data'->>'category', scrubbed_records.data->'metadata'->>'category', scrubbed_records.data->>'category')";
-                    $q->whereRaw("{$categorySql} IN ('journals', 'gaz')")
-                        ->orWhereRaw("jsonb_exists(scrubbed_records.data, 'formatted_text')")
-                        ->orWhere('extracted_records.record_type', 'like', '%journal%')
+                    $q->whereRaw("{$categorySql} IN ('journals', 'journal')")
+                        ->orWhere('extracted_records.record_type', 'like', '%journal%');
+                } else {
+                    $categorySql = "COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category'))";
+                    $q->whereRaw("{$categorySql} IN ('journals', 'journal')")
+                        ->orWhere('extracted_records.record_type', 'like', '%journal%');
+                }
+            });
+        } elseif ($category === 'gazettes' || $category === 'gaz') {
+            $query->where(function ($q) use ($isPgsql) {
+                if ($isPgsql) {
+                    $categorySql = "COALESCE(scrubbed_records.data->'extracted_data'->>'category', scrubbed_records.data->'metadata'->>'category', scrubbed_records.data->>'category')";
+                    $q->whereRaw("{$categorySql} IN ('gazettes', 'gaz')")
                         ->orWhere('extracted_records.record_type', 'like', '%gaz%');
                 } else {
                     $categorySql = "COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category'))";
-                    $q->whereRaw("{$categorySql} IN ('journals', 'gaz')")
-                        ->orWhere('extracted_records.record_type', 'like', '%journal%')
+                    $q->whereRaw("{$categorySql} IN ('gazettes', 'gaz')")
                         ->orWhere('extracted_records.record_type', 'like', '%gaz%');
                 }
             });
@@ -107,12 +117,14 @@ class LegalRecordReviewController extends Controller
             $query->where(function ($q) use ($isPgsql) {
                 if ($isPgsql) {
                     $categorySql = "COALESCE(scrubbed_records.data->'extracted_data'->>'category', scrubbed_records.data->'metadata'->>'category', scrubbed_records.data->>'category')";
-                    $q->whereRaw("{$categorySql} = 'other'")
+                    $q->whereRaw("{$categorySql} IN ('court_rolls', 'other')")
                         ->orWhereRaw("(jsonb_exists(scrubbed_records.data, 'roll_type') OR jsonb_exists(scrubbed_records.data, 'rows'))")
                         ->orWhere('extracted_records.record_type', 'like', '%roll%');
                 } else {
                     $categorySql = "COALESCE(json_extract(scrubbed_records.data, '$.extracted_data.category'), json_extract(scrubbed_records.data, '$.metadata.category'), json_extract(scrubbed_records.data, '$.category'), json_extract(extracted_records.data, '$.category'))";
-                    $q->whereRaw("{$categorySql} = 'other'")
+                    $q->whereRaw("{$categorySql} IN ('court_rolls', 'other')")
+                        ->orWhereRaw("json_extract(scrubbed_records.data, '$.roll_type') IS NOT NULL")
+                        ->orWhereRaw("json_extract(scrubbed_records.data, '$.rows') IS NOT NULL")
                         ->orWhere('extracted_records.record_type', 'like', '%roll%');
                 }
             });
