@@ -56,26 +56,22 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-database"></i>
-              What public data sources do you currently provide?
+              <i class="ph-light ph-briefcase"></i>
+              What services does 8OHM provide?
             </h4>
             <p class="faq-answer">
-              Our primary focus is on South African legal and labour data. We currently provide comprehensive,
-              structured datasets from the CCMA and Labour Courts, with Bargaining Council resolutions and High Court
-              judgments on our roadmap.
+              8OHM provides end-to-end technology solutions across four core disciplines: Digital & AI Advisory, Data Analytics & Digital Marketing, Software & Cloud Engineering, and Productivity & Automation. In addition, we develop in-house enterprise data products like our flagship South African Legal Analytics platform.
             </p>
           </div>
         </div>
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-shield-check"></i>
-              Is the dataset compliant with POPIA and privacy laws?
+              <i class="ph-light ph-scales"></i>
+              What is the 8OHM Legal Analytics platform?
             </h4>
             <p class="faq-answer">
-              Yes. We apply rigorous sanitization, anonymization, and data cleaning processes to our ingestion
-              pipelines, ensuring that all structured legal datasets fully comply with the Protection of Personal
-              Information Act (POPIA).
+              8OHM Legal Analytics is our flagship in-house product, built from the ground up using our team's engineering, automation, and analytics expertise. It sanitizes, structures, and enriches millions of South African public legal and labour records, delivering free public search, developer REST APIs, and an interactive intelligence dashboard for legal and HR professionals.
             </p>
           </div>
         </div>
@@ -84,26 +80,22 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-clock"></i>
-              How frequently is the API and Dashboard data updated?
+              <i class="ph-light ph-brain"></i>
+              How does your Digital & AI Advisory engagement work?
             </h4>
             <p class="faq-answer">
-              Our data pipelines run continuously. As soon as new judgments or arbitration awards are published on
-              public portals, they are extracted, cleaned, and immediately made available through our Developer API
-              and Pro Dashboard.
+              We partner with executive and engineering teams to evaluate AI readiness, identify high-ROI use cases, select the best foundation models (cloud vs. sovereign on-premise LLMs like Llama, Qwen, or DeepSeek), and deploy production-ready AI systems with strict privacy, governance, and POPIA safeguards.
             </p>
           </div>
         </div>
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-code"></i>
-              Do I need to be a developer to access the datasets?
+              <i class="ph-light ph-gear-six"></i>
+              Can you build custom cloud software, data pipelines, and automations for our company?
             </h4>
             <p class="faq-answer">
-              Not at all. While we offer a powerful Developer API for custom integrations, our Pro Dashboard provides
-              a complete no-code solution for HR and legal professionals to visually analyze trends and export data to
-              CSV or Excel.
+              Yes. Beyond our standard services, our engineering team designs and deploys bespoke web applications, high-throughput APIs, cloud infrastructure, automated ETL extraction pipelines, and robotic process automations (RPA) tailored to your exact industry workflows.
             </p>
           </div>
         </div>
@@ -112,29 +104,25 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-factory"></i>
-              Can you extract custom data specific to our industry?
+              <i class="ph-light ph-shield-check"></i>
+              How do you ensure data privacy and POPIA compliance?
             </h4>
             <p class="faq-answer">
-              Absolutely. Through our Managed Data Pipeline tier, we design and build bespoke web scraping, data
-              extraction, and ETL workflows tailored to your operational needs, delivering structured data directly
-              into your private ecosystem.
+              Security and compliance are engineered into everything we build. Whether deploying sovereign on-premise AI models, automating proprietary workflows, or processing public legal records, we enforce rigorous data sanitization, encryption, access controls, and strict compliance with the Protection of Personal Information Act (POPIA).
             </p>
           </div>
         </div>
-        <!-- <div class="bezel-card-outer col-span-6 reveal-item">
+        <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-tree-structure"></i>
-              How do the consumer (OhmBase) and business divisions relate?
+              <i class="ph-light ph-paper-plane-tilt"></i>
+              How do we get started with an advisory or engineering project?
             </h4>
             <p class="faq-answer">
-              Both share our core philosophy of digital sovereignty. OhmBase is our open-source initiative empowering
-              individuals to self-host secure smart homes, while our business division delivers professional-grade
-              public data pipelines and IT consulting.
+              Reach out to us via our contact form below or email us directly. We will evaluate your operational challenges, assess technical requirements, and deliver a clear, actionable architectural proposal and implementation roadmap.
             </p>
           </div>
-        </div> -->
+        </div>
       </div>
     </section>
   </div>

@@ -9,6 +9,9 @@ use App\Models\Product;
 use App\Models\TargetVanity;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class SubscriberAnalyticsTest extends TestCase
@@ -18,7 +21,7 @@ class SubscriberAnalyticsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        \Illuminate\Support\Facades\Cache::flush();
+        Cache::flush();
     }
 
     protected function subscribeUser(User $user): void
@@ -277,8 +280,8 @@ class SubscriberAnalyticsTest extends TestCase
 
         // Ensure database tables for legal records are completely empty
         LegalAnalytics::query()->delete();
-        if (\Illuminate\Support\Facades\Schema::hasTable('scrubbed_records')) {
-            \Illuminate\Support\Facades\DB::table('scrubbed_records')->delete();
+        if (Schema::hasTable('scrubbed_records')) {
+            DB::table('scrubbed_records')->delete();
         }
 
         $response = $this->actingAs($user)->getJson('/subscriber/analytics/data?type=saflii_courts');
@@ -361,7 +364,7 @@ class SubscriberAnalyticsTest extends TestCase
         $this->assertEquals('ZACC', $responseZacc->json('cases.0.target_name'));
 
         // Filter by full standardized court name 'Supreme Court of Appeal of South Africa'
-        $responseSca = $this->actingAs($user)->getJson('/subscriber/analytics/data?type=saflii_courts&court=' . urlencode('Supreme Court of Appeal of South Africa'));
+        $responseSca = $this->actingAs($user)->getJson('/subscriber/analytics/data?type=saflii_courts&court='.urlencode('Supreme Court of Appeal of South Africa'));
         $responseSca->assertStatus(200);
         $this->assertCount(1, $responseSca->json('cases'));
         $this->assertEquals('ZASCA', $responseSca->json('cases.0.target_name'));
@@ -377,4 +380,3 @@ class SubscriberAnalyticsTest extends TestCase
         $response->assertNotFound();
     }
 }
-

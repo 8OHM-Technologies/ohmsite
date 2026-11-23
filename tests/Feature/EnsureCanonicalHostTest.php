@@ -8,6 +8,7 @@ use Tests\TestCase;
 class EnsureCanonicalHostTest extends TestCase
 {
     use RefreshDatabase;
+
     public function test_it_redirects_www_requests_to_non_www_with_301(): void
     {
         $response = $this->get('http://www.8ohm.co.za/demo');
@@ -36,8 +37,8 @@ class EnsureCanonicalHostTest extends TestCase
         $response = $this->get('/demo');
 
         $response->assertStatus(200);
-        $expectedCanonical = rtrim(config('app.url') ?: 'http://localhost', '/') . '/demo';
-        $response->assertSee('<link rel="canonical" head-key="canonical" href="' . $expectedCanonical . '">', false);
+        $expectedCanonical = rtrim(config('app.url') ?: 'http://localhost', '/').'/demo';
+        $response->assertSee('<link rel="canonical" head-key="canonical" href="'.$expectedCanonical.'">', false);
     }
 
     public function test_privacy_policy_page_renders_canonical_tag(): void
@@ -45,7 +46,7 @@ class EnsureCanonicalHostTest extends TestCase
         $response = $this->get('/privacy-policy');
 
         $response->assertStatus(200);
-        $expectedCanonical = rtrim(config('app.url') ?: 'http://localhost', '/') . '/privacy-policy';
-        $response->assertSee('<link rel="canonical" href="' . $expectedCanonical . '">', false);
+        $expectedCanonical = rtrim(config('app.url') ?: 'http://localhost', '/').'/privacy-policy';
+        $response->assertSee('<link rel="canonical" href="'.$expectedCanonical.'">', false);
     }
 }

@@ -64,7 +64,7 @@ watch(isFilterDrawerOpen, (val) => {
 </script>
 
 <template>
-    <MainLayout :auth="auth" title="Services" description="Explore 8OHM Technologies' data services, including CCMA and Labour Court datasets, Developer APIs, and Pro Analytics dashboards." canonical="https://8ohm.co.za/services">
+    <MainLayout :auth="auth" title="Services" description="Explore 8OHM Technologies' digital and cloud services, custom engineering solutions, and our flagship South African Legal Analytics platform." canonical="https://8ohm.co.za/services">
 
 
         <div class="relative z-10">

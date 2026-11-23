@@ -12,9 +12,9 @@ const root = ref(null)
 
 const sectionHeader = (field) => {
   const defaults = {
-    eyebrow: 'Why Infinity Ohm?',
-    title: 'Our Philosophy',
-    subtitle: 'Strategic engineering, absolute data ownership, and open standards.',
+    eyebrow: 'Why 8OHM?',
+    title: 'Our Core Philosophy',
+    subtitle: 'Strategic advisory, software craftsmanship, absolute data sovereignty, and pragmatic execution.',
   };
   return props.sectionHeaders?.philosophy?.[field] || defaults[field] || '';
 };
@@ -56,15 +56,23 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
+              <i class="ph-light ph-brain"></i>
+              Pragmatic Intelligence & Advisory
+            </h4>
+            <p class="card-desc-small">
+              We cut through the noise of artificial intelligence to deliver tangible enterprise value. We prioritize sovereign, local-first LLMs and privacy-respecting architectures, ensuring your intelligence layer remains resilient, compliant, and deeply integrated with your operational reality.
+            </p>
+          </div>
+        </div>
+
+        <div class="bezel-card-outer col-span-6 reveal-item">
+          <div class="bezel-card-inner">
+            <h4 class="card-title-small">
               <i class="ph-light ph-cloud-check"></i>
-              Local-First Resilience
+              Software & Cloud Craftsmanship
             </h4>
             <p class="card-desc-small">
-              Intelligence belongs at the edge. Our solutions prioritize local processing, privacy, and
-              offline
-              autonomy, ensuring that augmented systems remain fully operational, resilient, and independent of
-              fragile
-              cloud dependencies.
+              Modern digital systems must be resilient, maintainable, and built for high availability. We craft clean APIs, reactive cloud architectures, and robust microservices that eliminate vendor lock-in, streamline deployment pipelines, and scale reliably under peak workloads.
             </p>
           </div>
         </div>
@@ -72,13 +80,11 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-git-merge"></i>
-              Ecosystem Interoperability
+              <i class="ph-light ph-chart-polar"></i>
+              Actionable Data & Growth Velocity
             </h4>
             <p class="card-desc-small">
-              We design and map technology infrastructure to break down the boundaries of rigid, isolated
-              tech stacks. By evaluating your complete operational footprint, we deliver custom blueprints
-              that tightly integrate legacy devices, edge intelligence, and modern cloud utilities.
+              Data sitting idle in isolated silos is overhead; connected data is competitive leverage. We bridge the gap between analytics, executive business intelligence, and digital marketing, transforming fragmented customer touchpoints into automated, revenue-driving insights.
             </p>
           </div>
         </div>
@@ -86,33 +92,11 @@ onMounted(() => {
         <div class="bezel-card-outer col-span-6 reveal-item">
           <div class="bezel-card-inner">
             <h4 class="card-title-small">
-              <i class="ph-light ph-lock-key"></i>
-              Non-Invasive Evolution
+              <i class="ph-light ph-lightning"></i>
+              Operational Autonomy & Automation
             </h4>
             <p class="card-desc-small">
-              Progress shouldn't require destruction. We engineer smart retrofits that install seamlessly
-              alongside existing workflows, ensuring zero operational disruption and preserving the validated
-              mechanics of
-              proven hardware. Our translation layers ensure your legacy systems securely output the
-              structured
-              data of tomorrow.
-            </p>
-          </div>
-        </div>
-
-        <div class="bezel-card-outer col-span-6 reveal-item">
-          <div class="bezel-card-inner">
-            <h4 class="card-title-small">
-              <i class="ph-light ph-recycle"></i>
-              Sustainability Through Retrofitting
-            </h4>
-            <p class="card-desc-small">
-              We actively combat the growing e-waste crisis by extending the operational lifespan of
-              existing mechanical and electrical machinery. Through modular, smart retrofitting, we
-              seamlessly inject modern digital capabilities into legacy hardware. This sustainable
-              approach eliminates the need for costly capital replacements, drastically reduces industrial
-              footprint, and proves that environmental responsibility directly drives operational
-              efficiency.
+              Progress shouldn't require operational friction. We engineer intelligent workflow automations and automated ETL data ingestion pipelines that install smoothly alongside your existing tools, eliminating repetitive manual bottlenecks and empowering your team to focus on strategic execution.
             </p>
           </div>
         </div>

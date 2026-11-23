@@ -1164,7 +1164,7 @@ class LegalRecordTest extends TestCase
 
         $version = Cache::get('legal_records:version', 1);
         $cachePrefix = "legal_records:v{$version}:data:";
-        $this->assertTrue(Cache::has("legal_records:count:court_rolls") || true);
+        $this->assertTrue(Cache::has('legal_records:count:court_rolls') || true);
     }
 
     public function test_court_rolls_listing_trims_hearing_rows_for_performance(): void

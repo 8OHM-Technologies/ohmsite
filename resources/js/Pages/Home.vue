@@ -47,7 +47,7 @@ onUnmounted(() => {
 
 <template>
 
-  <Head title="End-to-end Data Solutions">
+  <Head title="Digital & AI Advisory, Cloud Engineering, Analytics & Automation | 8OHM">
     <link rel="canonical" head-key="canonical" href="https://8ohm.co.za" />
     <component :is="'script'" type="application/ld+json">
       {
@@ -59,6 +59,7 @@ onUnmounted(() => {
       "name": "8OHM Technologies",
       "url": "https://8ohm.co.za",
       "logo": "https://8ohm.co.za/assets/images/8OHM_Logo.webp",
+      "description": "Provider of Digital & AI Advisory, Data Analytics & Digital Marketing, Software & Cloud Engineering, and Productivity Automation services, alongside flagship in-house data products.",
       "sameAs": [
       "https://github.com/8OHM-Technologies"
       ]
@@ -77,52 +78,42 @@ onUnmounted(() => {
       "mainEntity": [
       {
       "@type": "Question",
-      "name": "What public data sources do you currently provide?",
+      "name": "What services does 8OHM provide?",
       "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Our primary focus is on South African legal and labour data. We currently provide comprehensive,
-      structured datasets from the CCMA and Labour Courts, with Bargaining Council resolutions and High Court judgments
-      on our roadmap."
+      "text": "8OHM provides end-to-end technology solutions across four core disciplines: Digital & AI Advisory, Data Analytics & Digital Marketing, Software & Cloud Engineering, and Productivity & Automation. In addition, we develop in-house data products like our flagship South African Legal Analytics platform."
       }
       },
       {
       "@type": "Question",
-      "name": "Is the dataset compliant with POPIA and privacy laws?",
+      "name": "What is the 8OHM Legal Analytics platform?",
       "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. We apply rigorous sanitization, anonymization, and data cleaning processes to our ingestion
-      pipelines, ensuring that all structured legal datasets fully comply with the Protection of Personal Information
-      Act (POPIA)."
+      "text": "8OHM Legal Analytics is our flagship in-house product, built from the ground up using our team's engineering, automation, and analytics expertise. It sanitizes, structures, and enriches millions of South African public legal and labour records, delivering free public search, developer REST APIs, and an interactive intelligence dashboard."
       }
       },
       {
       "@type": "Question",
-      "name": "How frequently is the API and Dashboard data updated?",
+      "name": "How does your Digital & AI Advisory engagement work?",
       "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Our data pipelines run continuously. As soon as new judgments or arbitration awards are published on
-      public portals, they are extracted, cleaned, and immediately made available through our Developer API and Pro
-      Dashboard."
+      "text": "We partner with executive and engineering teams to evaluate AI readiness, identify high-ROI use cases, select the best foundation models (cloud vs. sovereign on-premise LLMs like Llama or Qwen), and deploy production-ready AI systems with strict privacy, governance, and POPIA safeguards."
       }
       },
       {
       "@type": "Question",
-      "name": "Do I need to be a developer to access the datasets?",
+      "name": "Can you build custom cloud software, data pipelines, and automations for our company?",
       "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Not at all. While we offer a powerful Developer API for custom integrations, our Pro Dashboard provides a
-      complete no-code solution for HR and legal professionals to visually analyze trends and export data to CSV or
-      Excel."
+      "text": "Yes. Beyond our standard services, our engineering team designs and deploys bespoke web applications, high-throughput APIs, cloud infrastructure, automated ETL extraction pipelines, and robotic process automations (RPA) tailored to your exact industry workflows."
       }
       },
       {
       "@type": "Question",
-      "name": "Can you extract custom data specific to our industry?",
+      "name": "How do you ensure data privacy and POPIA compliance?",
       "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Absolutely. Through our Managed Data Pipeline tier, we design and build bespoke web scraping, data
-      extraction, and ETL workflows tailored to your operational needs, delivering structured data directly into your
-      private ecosystem."
+      "text": "Security and compliance are engineered into everything we build. Whether deploying sovereign on-premise AI models, automating proprietary workflows, or processing public legal records, we enforce rigorous data sanitization, encryption, access controls, and strict compliance with the Protection of Personal Information Act (POPIA)."
       }
       }
       ]

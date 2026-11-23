@@ -25,7 +25,7 @@ This platform is a data-centric SaaS and digital licensing platform tailored for
 - **Tier 2: Pro Case Law**: API access to all case law records, advanced dataset features (ratio decidendi, scrubbed records, acts cited), and live continuous data feed.
 - **Tier 3: Pro Legal Analytics**: Complete no-code analytics platform, higher API limits (3,000 req/mo), interactive jurisprudence and citation network dashboards, and automated exports.
 - **Tier 4: Once-off Datasets**: POPIA-compliant raw case law datasets available for bulk download in CSV/JSON formats for AI training and offline research.
-- **Managed Data Infrastructure**: Custom web scraping, ETL data engineering, and private LLM deployments.
+- **Enterprise Solutions & Advisory**: Digital & AI advisory, custom data pipelines, cloud software engineering, and productivity automation.
 
 ---
 

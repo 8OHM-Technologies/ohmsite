@@ -13,8 +13,8 @@ const root = ref(null)
 const sectionHeader = (field) => {
   const defaults = {
     eyebrow: 'Contact',
-    title: 'Enquire Now',
-    subtitle: 'Have questions about our South African public data feeds, custom analytics dashboards, or DIY hardware waitlists? Reach out below.',
+    title: 'Let\'s Build Something Exceptional',
+    subtitle: 'Have questions about our Digital/AI Advisory, Cloud Engineering, Analytics, Automation services, or our in-house Legal Analytics platform? Reach out below.',
   };
   return props.sectionHeaders?.contact?.[field] || defaults[field] || '';
 };
@@ -134,15 +134,16 @@ onMounted(() => {
                 </div>
 
                 <div class="form-group">
-                  <label for="division">What is it about?</label>
+                  <label for="division">What is your area of interest?</label>
                   <select id="division" name="division" required v-model="form.division">
-                    <option value="" disabled selected>Choose an option...</option>
+                    <option value="" disabled selected>Choose a service or product area...</option>
+                    <option value="digital-ai-advisory">Digital & AI Advisory</option>
+                    <option value="data-marketing">Data Analytics & Digital Marketing</option>
+                    <option value="software-cloud">Software & Cloud Engineering</option>
+                    <option value="productivity-automation">Productivity & Automation</option>
+                    <option value="legal-analytics">Flagship In-House Product: Legal Analytics</option>
+                    <option value="custom-pipeline">Custom Managed Data Pipeline</option>
                     <option value="general">General Enquiry</option>
-                    <option value="custom-pipeline">Custom Managed Data Pipeline Enquiry</option>
-                    <!-- <option value="shop-waitlist">Join the OhmBase/Hardware Shop Waitlist</option> -->
-                    <option value="dataset-dump-request">Once-off Dataset Enquiry</option>
-                    <option value="dataset-dump-request">Developer API Enquiry</option>
-                    <option value="pro-dashboard-request">Pro Analytics Enquiry</option>
                     <option value="refund">Request a Refund (Have you read the Refund Policy?)</option>
                   </select>
                 </div>

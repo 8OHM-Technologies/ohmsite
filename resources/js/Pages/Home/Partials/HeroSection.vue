@@ -40,39 +40,34 @@ onMounted(() => {
       <div class="flex flex-col items-center justify-center flex-grow gap-4 sm:gap-6 w-full">
         <div class="eyebrow-badge reveal-item">
           <span class="eyebrow-dot"></span>
-          <span class="eyebrow-text">End-to-end Data Solutions</span>
+          <span class="eyebrow-text">Digital & AI Advisory &bull; Cloud Engineering &bull; Analytics &bull; Automation</span>
         </div>
 
         <h1 class="hero-title reveal-item">
-          Turn Fragmented Data<br />
-          <span class="gradient-text">into Analytical Advantage</span>
+          Architecting Tomorrow's<br />
+          <span class="gradient-text">Digital & AI Advantage</span>
         </h1>
 
         <p class="hero-tagline reveal-item">
-          South African public data sources are notoriously unstable and difficult to extract. We handle the
-          extraction,
-          cleaning, and structuring of public records. <br> Access case law, government
-          gazettes
-          and
-          legal journals for FREE! <br> Subscribe to our
-          API for live data feeds,
-          unlock judicial trends and insights with our Analytics Dashboard, or let us
-          build custom data pipelines and automations for your unique business needs.
+          8OHM partners with forward-thinking organizations to deliver high-impact technology solutions across four core pillars:
+          <strong>Digital & AI Advisory</strong>, <strong>Data Analytics & Digital Marketing</strong>, <strong>Software & Cloud Engineering</strong>, and <strong>Productivity & Automation</strong>.
+          <br class="hidden sm:inline">
+          Explore our flagship in-house innovation, <strong>8OHM Legal Analytics</strong> — built from the ground up using the very engineering, pipeline, and AI capabilities we offer our clients.
         </p>
 
         <div class="cta-group reveal-item">
-          <Link :href="route('legal-records.index')" class="btn btn-primary">
-            <span>Access FREE SA Case Law</span>
+          <a href="#services" class="btn btn-primary">
+            <span>Explore Our Services</span>
             <div class="btn-icon">
-              <i class="ph-light ph-database"></i>
+              <i class="ph-light ph-arrow-down"></i>
             </div>
-          </Link>
-          <Link href="/demo" class="btn btn-secondary">
-            <span>View Demo Analytics Dashboard</span>
+          </a>
+          <a href="#flagship-product" class="btn btn-secondary">
+            <span>Flagship Legal Platform</span>
             <div class="btn-icon">
-              <i class="ph-light ph-presentation"></i>
+              <i class="ph-light ph-scales"></i>
             </div>
-          </Link>
+          </a>
         </div>
       </div>
 

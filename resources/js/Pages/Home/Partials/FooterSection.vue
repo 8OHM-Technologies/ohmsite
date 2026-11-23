@@ -85,46 +85,67 @@ const socialNavigation = [
               src="/assets/images/8OHM_Logo.webp" alt="8OHM Logo" />
           </Link>
           <p class="text-xs/6 text-zinc-400 max-w-xs font-semibold uppercase tracking-wider">
-            Custom data pipelines, business automation systems, and private AI automation
-            systems.
+            Digital & AI Advisory, Data Analytics & Marketing, Software & Cloud Engineering, and Productivity Automation.
           </p>
         </div>
 
         <!-- Navigation Columns -->
         <div class="mt-16 grid grid-cols-2 gap-8 sm:grid-cols-3 xl:col-span-2 xl:mt-0">
           <div>
-            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Data Services</h3>
+            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Services</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
                 <Link :href="route('home') + '#services'"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
-                  Pro Case Law</Link>
+                  Digital & AI Advisory</Link>
               </li>
               <li>
                 <Link :href="route('home') + '#services'"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
-                  Pro Legal Analytics</Link>
+                  Data & Digital Marketing</Link>
               </li>
               <li>
-                <a :href="route('home') + '#contact'"
-                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">Custom
-                  Data Engineering</a>
+                <Link :href="route('home') + '#services'"
+                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
+                  Software & Cloud Engineering</Link>
+              </li>
+              <li>
+                <Link :href="route('home') + '#services'"
+                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
+                  Productivity & Automation</Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Navigation</h3>
+            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">In-House Products</h3>
             <ul role="list" class="mt-6 space-y-4">
               <li>
-                <Link :href="route('home')"
+                <a :href="route('home') + '#flagship-product'"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
-                  Home</Link>
+                  8OHM Legal Analytics</a>
               </li>
               <li>
-                <a :href="route('home') + '#services'"
-                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">Services</a>
+                <Link :href="route('legal-records.index')"
+                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
+                  Free Case Law Search</Link>
               </li>
+              <li>
+                <Link href="/demo"
+                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
+                  Demo Dashboard</Link>
+              </li>
+              <li>
+                <a :href="route('home') + '#contact'"
+                  class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">
+                  Custom Data Pipelines</a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Company & Legal</h3>
+            <ul role="list" class="mt-6 space-y-4">
               <li>
                 <a :href="route('home') + '#philosophy'"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">Our
@@ -134,12 +155,6 @@ const socialNavigation = [
                 <a :href="route('home') + '#faq'"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">FAQ</a>
               </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3 class="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-400">Legal</h3>
-            <ul role="list" class="mt-6 space-y-4">
               <li>
                 <Link :href="route('privacy-policy')" target="_blank"
                   class="text-xs font-bold uppercase tracking-wider text-zinc-500 hover:text-primary transition-colors duration-300">

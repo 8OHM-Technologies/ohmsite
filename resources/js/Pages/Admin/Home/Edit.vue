@@ -17,6 +17,29 @@ const defaultRoadmap = [
     { status: 'Planned', date: '2027', title: 'LaybaLaw AI', description: 'AI Assistant for South African Labour Law & CCMA - Helping average South Africans navigate labour law and other legal disputes.', icon: 'ph-robot', iconClass: 'text-red-500' },
 ];
 
+const defaultSectionHeaders = {
+    services: {
+        eyebrow: 'Our Services & Capabilities',
+        title: 'Digital & AI Advisory, Cloud Engineering, Analytics & Automation',
+        subtitle: 'We partner with forward-thinking organizations to build high-performance software, deploy intelligent AI workflows, and scale data-driven growth.',
+    },
+    philosophy: {
+        eyebrow: 'Why 8OHM?',
+        title: 'Our Core Philosophy',
+        subtitle: 'Strategic advisory, software craftsmanship, absolute data sovereignty, and pragmatic execution.',
+    },
+    faq: {
+        eyebrow: 'FAQs',
+        title: 'Frequently Asked Questions',
+        subtitle: '',
+    },
+    contact: {
+        eyebrow: 'Contact',
+        title: 'Let\'s Build Something Exceptional',
+        subtitle: 'Have questions about our Digital/AI Advisory, Cloud Engineering, Analytics, Automation services, or our in-house Legal Analytics platform? Reach out below.',
+    },
+};
+
 const iconOptions = [
     { value: 'ph-check-circle', label: '✓ Check Circle (Live)' },
     { value: 'ph-spinner', label: '⟳ Spinner (In Progress)' },
@@ -53,6 +76,7 @@ const form = useForm({
     },
     about_us_image: null,
     roadmap: props.roadmap?.value || defaultRoadmap,
+    section_headers: props.sectionHeaders?.value || defaultSectionHeaders,
 });
 
 const activeRoadmapIndex = ref(0);

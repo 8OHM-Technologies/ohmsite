@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\TargetVanity;
+use App\Models\User;
 use App\Services\ComplianceAnalyticsClient;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -146,6 +147,7 @@ class LegalRecordController extends Controller
     public function crossReference(Request $request): JsonResponse
     {
         $section = trim((string) $request->input('statute_section', ''));
+
         return response()->json($this->complianceClient->crossReference($section));
     }
 
@@ -155,6 +157,7 @@ class LegalRecordController extends Controller
     public function entityProfile(Request $request): JsonResponse
     {
         $entityName = trim((string) $request->input('entity_name', ''));
+
         return response()->json($this->complianceClient->getEntityProfile($entityName));
     }
 
@@ -529,7 +532,7 @@ class LegalRecordController extends Controller
     /**
      * Resolve and format full detail payload for single record.
      */
-    protected function fetchRecordDetail(string $id, bool $isPro, ?\App\Models\User $user): array
+    protected function fetchRecordDetail(string $id, bool $isPro, ?User $user): array
     {
         $scrubbed = DB::connection('pgsql_coeus')->table('scrubbed_records')
             ->join('extracted_records', 'extracted_records.id', '=', 'scrubbed_records.extracted_record_id')
@@ -671,7 +674,7 @@ class LegalRecordController extends Controller
         $caseNumber = $meta['case_number'] ?? $ext['case_number'] ?? $srData['case_number'] ?? $srData['award_number'] ?? null;
         if (empty($caseNumber) || preg_match('/^\[?\d{4}\]?\s*ZA/i', trim((string) $caseNumber))) {
             if (preg_match('/\(([^()]+)\)\s*\[\d{4}\]\s*ZA/i', (string) $title, $mCase)) {
-                $cand = trim($mCase[1], " ;,()");
+                $cand = trim($mCase[1], ' ;,()');
                 if (preg_match('/\d/', $cand) && ! preg_match('/judgment|appeal|heard|delivered|unreported|coram/i', $cand)) {
                     $caseNumber = $cand;
                 }
@@ -783,12 +786,19 @@ class LegalRecordController extends Controller
 
         $regulator = $ext['regulator'] ?? $srData['regulator'] ?? null;
         if (! $regulator) {
-            if (str_contains($recordType, 'fsca')) $regulator = 'FSCA';
-            elseif (str_contains($recordType, 'pa_')) $regulator = 'Prudential Authority';
-            elseif (str_contains($recordType, 'popia')) $regulator = 'Information Regulator';
-            elseif (str_contains($recordType, 'fst')) $regulator = 'Financial Services Tribunal';
-            elseif (str_contains($recordType, 'fais')) $regulator = 'FAIS Ombud';
-            elseif (str_contains($recordType, 'nfo') || str_starts_with($recordType, 'nfo')) $regulator = 'National Financial Ombud';
+            if (str_contains($recordType, 'fsca')) {
+                $regulator = 'FSCA';
+            } elseif (str_contains($recordType, 'pa_')) {
+                $regulator = 'Prudential Authority';
+            } elseif (str_contains($recordType, 'popia')) {
+                $regulator = 'Information Regulator';
+            } elseif (str_contains($recordType, 'fst')) {
+                $regulator = 'Financial Services Tribunal';
+            } elseif (str_contains($recordType, 'fais')) {
+                $regulator = 'FAIS Ombud';
+            } elseif (str_contains($recordType, 'nfo') || str_starts_with($recordType, 'nfo')) {
+                $regulator = 'National Financial Ombud';
+            }
         }
 
         $actionType = $ext['action_type'] ?? $srData['action_type'] ?? $innerSrData['document_type'] ?? $innerSrData['document_category'] ?? $innerSrData['division'] ?? $srData['document_type'] ?? null;

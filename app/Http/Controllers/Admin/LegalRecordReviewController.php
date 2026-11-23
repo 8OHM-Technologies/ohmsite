@@ -207,7 +207,7 @@ class LegalRecordReviewController extends Controller
             $caseNumber = $meta['case_number'] ?? $ext['case_number'] ?? $srData['case_number'] ?? $srData['award_number'] ?? null;
             if (empty($caseNumber) || preg_match('/^\[?\d{4}\]?\s*ZA/i', trim((string) $caseNumber))) {
                 if (preg_match('/\(([^()]+)\)\s*\[\d{4}\]\s*ZA/i', (string) $title, $mCase)) {
-                    $cand = trim($mCase[1], " ;,()");
+                    $cand = trim($mCase[1], ' ;,()');
                     if (preg_match('/\d/', $cand) && ! preg_match('/judgment|appeal|heard|delivered|unreported|coram/i', $cand)) {
                         $caseNumber = $cand;
                     }
@@ -288,7 +288,7 @@ class LegalRecordReviewController extends Controller
         $caseNumber = $metaData['case_number'] ?? $extData['case_number'] ?? $scrubbedData['case_number'] ?? $scrubbedData['award_number'] ?? $extractedData['case_number'] ?? null;
         if (empty($caseNumber) || preg_match('/^\[?\d{4}\]?\s*ZA/i', trim((string) $caseNumber))) {
             if (preg_match('/\(([^()]+)\)\s*\[\d{4}\]\s*ZA/i', (string) $title, $mCase)) {
-                $cand = trim($mCase[1], " ;,()");
+                $cand = trim($mCase[1], ' ;,()');
                 if (preg_match('/\d/', $cand) && ! preg_match('/judgment|appeal|heard|delivered|unreported|coram/i', $cand)) {
                     $caseNumber = $cand;
                 }

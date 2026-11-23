@@ -620,7 +620,6 @@ class ComplianceAnalyticsClient
     /**
      * Format a database row from scrubbed_records joined with extracted_records into a PrecedentRecord array.
      *
-     * @param  object  $row
      * @return array<string, mixed>
      */
     protected function formatDatabaseRowToPrecedent(object $row): array

@@ -43,7 +43,7 @@ const handleScroll = () => {
     scrollProgress.value = Math.min(scrollY / 200, 1);
 
     if (route().current('home')) {
-        const sections = ['home', 'services', 'philosophy', 'faq', 'contact'];
+        const sections = ['home', 'services', 'flagship-product', 'philosophy', 'faq', 'contact'];
         for (const section of sections) {
             const el = document.getElementById(section);
             if (el) {
@@ -60,6 +60,7 @@ const handleScroll = () => {
 const navLinks = [
     { name: 'Home', id: 'home', type: 'anchor', icon: Home },
     { name: 'Services', id: 'services', type: 'anchor', icon: Grid },
+    { name: 'Legal Product', id: 'flagship-product', type: 'anchor', icon: Info },
     { name: 'Our Philosophy', id: 'philosophy', type: 'anchor', icon: PhMusicNote },
     { name: 'FAQ', id: 'faq', type: 'anchor', icon: PhQuestion },
     { name: 'Contact', id: 'contact', type: 'anchor', icon: Star },
@@ -118,7 +119,7 @@ const getHref = (link) => {
             <div class="absolute left-1/2 -translate-x-1/2 nav:static nav:translate-x-0 nav:justify-self-start transition-all duration-500 flex items-center"
                 :class="[isScrolled ? 'nav:w-40' : 'nav:w-auto']">
                 <Link :href="route('home')" class="block">
-                    <img src="/assets/images/8OHM_Logo.webp" alt="8OHM | End-to-end Data Solutions | Logo"
+                    <img src="/assets/images/8OHM_Logo.webp" alt="8OHM | Digital & AI Advisory, Cloud Engineering, Analytics | Logo"
                         class="transition-all duration-500" :style="{
                             height: isScrolled ? '24px' : '48px',
                             maxHeight: '128px'

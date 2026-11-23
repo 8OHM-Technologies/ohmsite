@@ -22,9 +22,9 @@ const frequencies = [
 
 const sectionHeader = (field) => {
   const defaults = {
-    eyebrow: 'Data Solutions and IT Consulting',
-    title: 'SA Labour Law Datasets & Analytics for Legal, HR, and Data Professionals',
-    subtitle: 'Access structured South African public legal data via download and API, or explore trends visually using our analytics dashboard.',
+    eyebrow: 'Our Services & Capabilities',
+    title: 'Digital & AI Advisory, Cloud Engineering, Analytics & Automation',
+    subtitle: 'We partner with forward-thinking organizations to build high-performance software, deploy intelligent AI workflows, and scale data-driven growth.',
   };
   return props.sectionHeaders?.services?.[field] || defaults[field] || '';
 };
@@ -203,7 +203,7 @@ onMounted(() => {
 
 <template>
   <div ref="root" id="pricing">
-    <section class="features-section container reveal-item" id="services" aria-label="Datasets Pricing">
+    <section class="features-section container reveal-item" id="services" aria-label="Our Services">
       <div class="section-header">
         <div class="eyebrow-badge secondary">
           <span class="eyebrow-dot"></span>
@@ -216,6 +216,182 @@ onMounted(() => {
           {{ sectionHeader('subtitle') }}
         </p>
       </div>
+
+      <!-- 4 Core Service Pillars -->
+      <div class="bento-grid">
+        <!-- Service 1: Digital & AI Advisory -->
+        <div class="bezel-card-outer col-span-6 reveal-item">
+          <div class="bezel-card-inner">
+            <div class="flex items-center justify-between mb-4">
+              <div class="card-icon" style="margin-bottom: 0;">
+                <i class="ph-light ph-brain"></i>
+              </div>
+              <span class="service-tag">Strategy & Intelligence</span>
+            </div>
+            <h3 class="card-title">Digital & AI Advisory</h3>
+            <p class="card-desc">
+              Navigate the rapidly evolving AI landscape with clarity and precision. We help executive teams assess digital readiness, design actionable AI roadmaps, evaluate sovereign local vs. cloud LLMs, and architect ethical, high-ROI AI integrations tailored to operational realities.
+            </p>
+            <ul class="card-list">
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>AI Strategy & Readiness Audits:</strong> Practical evaluation of data infrastructure, workflows, and high-impact AI opportunities.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Sovereign & Local LLM Integration:</strong> Secure on-premise deployment of open-source models (Llama, Qwen, DeepSeek) for data privacy.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Governance & Risk Mitigation:</strong> Architecture designed around strict POPIA compliance, data encryption, and risk controls.</div>
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-align-bottom" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+              <span>Enquire About Advisory</span>
+              <div class="btn-icon">
+                <i class="ph-light ph-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 2: Data Analytics & Digital Marketing -->
+        <div class="bezel-card-outer col-span-6 reveal-item">
+          <div class="bezel-card-inner">
+            <div class="flex items-center justify-between mb-4">
+              <div class="card-icon" style="margin-bottom: 0;">
+                <i class="ph-light ph-chart-polar"></i>
+              </div>
+              <span class="service-tag">Intelligence & Growth</span>
+            </div>
+            <h3 class="card-title">Data Analytics & Digital Marketing</h3>
+            <p class="card-desc">
+              Turn complex and fragmented metrics into decisive business momentum. We engineer unified data architectures, custom executive business intelligence dashboards, multi-touch conversion attribution models, and data-driven marketing infrastructures that scale performance.
+            </p>
+            <ul class="card-list">
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Executive BI & Custom Dashboards:</strong> Real-time visualizations and KPI tracking tailored to leadership and operational teams.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Attribution & Marketing Modeling:</strong> Cross-channel tracking, customer journey analytics, and campaign ROI optimization.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Modern Data Stack Architecture:</strong> Data warehousing, automated pipelines, and cohesive customer data integration.</div>
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-align-bottom" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+              <span>Enquire About Analytics</span>
+              <div class="btn-icon">
+                <i class="ph-light ph-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 3: Software & Cloud Engineering -->
+        <div class="bezel-card-outer col-span-6 reveal-item">
+          <div class="bezel-card-inner">
+            <div class="flex items-center justify-between mb-4">
+              <div class="card-icon" style="margin-bottom: 0;">
+                <i class="ph-light ph-cloud"></i>
+              </div>
+              <span class="service-tag">Architecture & Scale</span>
+            </div>
+            <h3 class="card-title">Software & Cloud Engineering</h3>
+            <p class="card-desc">
+              Resilient, scalable software architectures engineered to perform effortlessly under heavy production demand. From bespoke cloud-native web applications and distributed backends to high-throughput API endpoints and legacy modernization retrofits.
+            </p>
+            <ul class="card-list">
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Full-Stack Cloud Applications:</strong> Modern, reactive web platforms and portals built with industry-standard stacks.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>High-Throughput APIs & Services:</strong> OpenAPI-compliant REST, GraphQL, and microservice architectures built for speed.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Cloud Infrastructure & DevOps:</strong> Multi-cloud (AWS, GCP) and bare-metal orchestration with high availability and CI/CD.</div>
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-align-bottom" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+              <span>Enquire About Engineering</span>
+              <div class="btn-icon">
+                <i class="ph-light ph-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Service 4: Productivity & Automation -->
+        <div class="bezel-card-outer col-span-6 reveal-item">
+          <div class="bezel-card-inner">
+            <div class="flex items-center justify-between mb-4">
+              <div class="card-icon" style="margin-bottom: 0;">
+                <i class="ph-light ph-lightning"></i>
+              </div>
+              <span class="service-tag">Automation & Speed</span>
+            </div>
+            <h3 class="card-title">Productivity & Automation</h3>
+            <p class="card-desc">
+              Eliminate operational friction and liberate your teams from repetitive, manual workflows. We build bespoke robotic process automations, automated ETL data ingestion pipelines, and autonomous system integrations that connect your disparate enterprise tools seamlessly.
+            </p>
+            <ul class="card-list">
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Workflow & Process Automation (RPA):</strong> Automated routing, approval pipelines, and task orchestration across platforms.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Automated Data Acquisition & ETL:</strong> Resilient data extraction, cleansing, and automated loading into internal databases.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Enterprise Tool Integrations:</strong> Bi-directional sync between CRMs, ERPs, billing systems, and custom internal software.</div>
+              </li>
+            </ul>
+            <a href="#contact" class="btn btn-secondary btn-align-bottom" style="margin-top: 1.5rem; width: 100%; justify-content: center;">
+              <span>Enquire About Automation</span>
+              <div class="btn-icon">
+                <i class="ph-light ph-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Flagship In-House Innovation Header -->
+      <div id="flagship-product" class="section-header" style="margin-top: 4.5rem; scroll-margin-top: 100px;">
+        <div class="eyebrow-badge">
+          <span class="eyebrow-dot"></span>
+          <span class="eyebrow-text">Flagship In-House Innovation &bull; Built by 8OHM</span>
+        </div>
+        <h2 class="section-title">
+          Case Study in Action: SA Legal & Labour Analytics
+        </h2>
+        <p class="section-subtitle">
+          Built completely in-house using the very advisory, cloud engineering, automated data pipelines, and analytics capabilities we deliver to our clients. 8OHM Legal Analytics aggregates, sanitizes, and structures millions of South African public legal judgments into live developer feeds and interactive dashboards.
+        </p>
+        <div class="flex items-center justify-center gap-4 mt-6 flex-wrap">
+          <Link :href="route('legal-records.index')" class="btn btn-primary" style="padding: 8px 8px 8px 16px !important;">
+            <span>Access FREE SA Case Law</span>
+            <div class="btn-icon" style="width: 32px; height: 32px;">
+              <i class="ph-light ph-database"></i>
+            </div>
+          </Link>
+          <Link href="/demo" class="btn btn-secondary" style="padding: 8px 8px 8px 16px !important;">
+            <span>View Demo Analytics Dashboard</span>
+            <div class="btn-icon" style="width: 32px; height: 32px;">
+              <i class="ph-light ph-presentation"></i>
+            </div>
+          </Link>
+        </div>
+      </div>
+
       <div class="bento-grid">
         <div class="bezel-card-outer col-span-12 reveal-item">
           <div class="bezel-card-inner">
@@ -581,6 +757,22 @@ onMounted(() => {
 
 .col-span-12 {
   grid-column: span 12;
+}
+
+.col-span-6 {
+  grid-column: span 6;
+}
+
+.service-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--color-accent-primary);
+  background: rgba(255, 136, 0, 0.08);
+  border: 1px solid rgba(255, 136, 0, 0.2);
+  padding: 4px 12px;
+  border-radius: 100px;
 }
 
 .bezel-card-outer {
@@ -1335,7 +1527,8 @@ onMounted(() => {
     gap: 16px;
   }
 
-  .col-span-12 {
+  .col-span-12,
+  .col-span-6 {
     grid-column: span 1 !important;
   }
 }

@@ -44,7 +44,7 @@ const addToCart = () => {
     cartStore.addItem(props.product.id, 1, {});
 };
 
-const metaDescription = computed(() => props.product.description || `Purchase ${props.product.name} from 8OHM Technologies. CCMA & Labour Court data solutions.`);
+const metaDescription = computed(() => props.product.description || `Access ${props.product.name} from 8OHM Technologies. Digital solutions & legal analytics.`);
 const canonicalUrl = computed(() => `https://8ohm.co.za/services/${props.product.id}`);
 
 const schemaMarkup = computed(() => ({

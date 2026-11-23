@@ -12,7 +12,7 @@ class EnsureCanonicalHost
      * Handle an incoming request.
      * Redirect www subdomains to the non-www canonical apex domain with a 301 Permanent Redirect.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
@@ -21,7 +21,7 @@ class EnsureCanonicalHost
         if (str_starts_with($host, 'www.')) {
             $canonicalHost = substr($host, 4);
             $scheme = $request->isSecure() ? 'https' : 'http';
-            $targetUrl = $scheme . '://' . $canonicalHost . $request->getRequestUri();
+            $targetUrl = $scheme.'://'.$canonicalHost.$request->getRequestUri();
 
             return redirect()->to($targetUrl, 301);
         }

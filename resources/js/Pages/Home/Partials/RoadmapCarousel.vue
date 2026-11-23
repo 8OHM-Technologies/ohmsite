@@ -18,41 +18,41 @@ const roadmap = computed(() => {
       status: 'Live',
       date: 'Current',
       title: 'SA Labour & High Courts Case Law',
-      description: 'Comprehensive case law from the Labour and Labour Appeal Courts as well as the High Courts and Supreme Court of Appeal.',
+      description: 'Comprehensive public case law from the Labour, Labour Appeal, High Courts, and Supreme Court of Appeal powering our in-house analytics platform.',
       icon: 'ph-check-circle',
       iconClass: 'text-green-500'
     },
     {
-      status: 'Planned',
+      status: 'In Progress',
       date: 'Q4 2026',
-      title: 'Tribunals and Other Courts Case Law',
-      description: 'Comprehensive case law from the various SA Tribunals, as well as smaller courts including the Equality, Electoral and Tax Courts.',
-      icon: 'ph-rocket-launch',
-      iconClass: 'text-yellow-500'
+      title: 'Enterprise AI & Automation Engine',
+      description: 'Autonomous workflow orchestration and private on-premise LLM integration framework for client enterprise deployments.',
+      icon: 'ph-lightning',
+      iconClass: 'text-orange-500'
     },
     {
       status: 'Planned',
       date: 'Q1 2027',
-      title: 'Industry Expansion',
-      description: 'Expansion of our datasets covering other industries like mining, logistics, energy and health & safety.',
+      title: 'Tribunals & Legislative Datasets',
+      description: 'Expansion of our in-house legal platform to include SA Tribunals, Equality, Tax, and Competition Court judgments and gazettes.',
       icon: 'ph-rocket-launch',
       iconClass: 'text-yellow-500'
     },
     {
       status: 'Future',
       date: '2027',
-      title: 'LaybaLaw AI',
-      description: 'South African Labour Law & CCMA AI Assistant - Help average South Africans navigate disputes with their employers.',
+      title: 'LaybaLaw AI Assistant',
+      description: 'Sovereign Labour Law & Dispute AI Assistant helping South Africans navigate employment regulations and CCMA processes.',
       icon: 'ph-robot',
       iconClass: 'text-red-500'
     },
     {
       status: 'Future',
       date: '2027',
-      title: 'International Mining Landscape Dashboard',
-      description: 'Analytics dashboard providing insights into the global mining industry, including mineral ',
-      icon: 'ph-robot',
-      iconClass: 'text-red-500'
+      title: 'Cross-Industry Intelligence Dashboards',
+      description: 'Expanding our analytics and BI dashboard frameworks across mining, logistics, energy, and health & safety verticals.',
+      icon: 'ph-chart-polar',
+      iconClass: 'text-cyan-500'
     },
   ];
 });
