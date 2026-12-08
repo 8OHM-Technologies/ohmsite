@@ -81,12 +81,13 @@ const socialNavigation = [
         <!-- Logo and Intro -->
         <div class="space-y-6">
           <Link :href="route('home')" class="inline-block">
-            <img class="h-8 opacity-85 hover:opacity-100 transition-opacity duration-300"
+            <img class="h-10 opacity-85 hover:opacity-100 transition-opacity duration-300"
               src="/assets/images/8OHM_Logo.webp" alt="8OHM Logo" />
           </Link>
           <p class="text-xs/6 text-zinc-400 max-w-xs font-semibold uppercase tracking-wider">
             Digital & AI Advisory, Data Analytics & Marketing, Software & Cloud Engineering, and Productivity Automation.
           </p>
+          <img class="h-20" src="/assets/images/OpenWeb-Certified-Reseller-Badge.png" alt="OpenWeb Certified Reseller Badge">
         </div>
 
         <!-- Navigation Columns -->
