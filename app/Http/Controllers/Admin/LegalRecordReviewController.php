@@ -3,9 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\ExtractedRecord;
-use App\Models\ParsedRecord;
-use App\Models\ScrubbedRecord;
 use App\Models\TargetVanity;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;

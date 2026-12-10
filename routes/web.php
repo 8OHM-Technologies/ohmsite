@@ -18,6 +18,8 @@ use App\Http\Controllers\DiscountController;
 use App\Http\Controllers\DownloadController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LegalRecordController;
+use App\Http\Controllers\Admin\LegalRecordReviewController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -88,9 +90,6 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
     Route::post('/legal-records/batch-human-review', [LegalRecordReviewController::class, 'batchMarkHumanReview'])->name('legal-records.human-review.batch');
     Route::put('/legal-records/{id}', [LegalRecordReviewController::class, 'update'])->name('legal-records.update');
 });
-
-use App\Http\Controllers\Admin\LegalRecordReviewController;
-use App\Http\Controllers\LegalRecordController;
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/legal-records', [LegalRecordController::class, 'index'])->name('legal-records.index');

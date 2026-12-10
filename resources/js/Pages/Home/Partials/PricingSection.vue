@@ -362,7 +362,47 @@ onMounted(() => {
             </a>
           </div>
         </div>
+
+
+
+      <!-- Service 5: Accredited OpenWeb Infrastructure Partner -->
+      <div class="bezel-card-outer col-span-12 reveal-item">
+        <div class="bezel-card-inner">
+          <div class="flex items-center justify-between mb-4">
+            <div class="card-icon" style="margin-bottom: 0;">
+              <i class="ph-light ph-globe"></i>
+            </div>
+            <span class="service-tag">Local Hosting & Enterprise Connectivity </span>
+          </div>
+          <h3 class="card-title">Accredited OpenWeb Infrastructure Partner</h3>
+          <p class="card-desc" style="max-width: 100%;">
+            To support local production deployments and distributed teams, 8OHM provisions South African Cloud VPS instances, managed web hosting, uncontended (1:1) Business Fibre, and uncapped LTE/5G failover—backed by dedicated public IPv4 addressing and single-vendor support.
+          </p>
+          <ul class="card-list">
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Local Cloud & Hosting:</strong> Low-latency South African Cloud VPS instances and managed web hosting for regional workloads.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Enterprise Fibre & Failover:</strong> Uncontended (1:1) Business Fibre paired with uncapped MTN/Telkom LTE/5G continuity.</div>
+              </li>
+              <li class="card-list-item">
+                <i class="ph-light ph-check-circle card-list-icon"></i>
+                <div><strong>Dedicated Network Control: </strong> True public IPv4 addressing (zero CGNAT) and direct single-vendor support from 8OHM.</div>
+              </li>
+            </ul>
+          <div class="flex" style="justify-content: center; align-items: center;">
+          <a href="#contact" class="btn btn-secondary btn-align-bottom" style="margin-top: 1.5rem; width: 50%; justify-content: center;">
+            <span>Enquire About Hosting & Connectivity</span>
+            <div class="btn-icon">
+              <i class="ph-light ph-arrow-right"></i>
+            </div>
+          </a>
+          </div>
+        </div>
       </div>
+    </div>
 
       <!-- Flagship In-House Innovation Header -->
       <div id="flagship-product" class="section-header" style="margin-top: 4.5rem; scroll-margin-top: 100px;">

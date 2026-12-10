@@ -87,7 +87,7 @@ const socialNavigation = [
           <p class="text-xs/6 text-zinc-400 max-w-xs font-semibold uppercase tracking-wider">
             Digital & AI Advisory, Data Analytics & Marketing, Software & Cloud Engineering, and Productivity Automation.
           </p>
-          <img class="h-20" src="/assets/images/OpenWeb-Certified-Reseller-Badge.png" alt="OpenWeb Certified Reseller Badge">
+          <img class="h-12" src="/assets/images/OpenWeb-Certified-Reseller-Badge.png" alt="OpenWeb Certified Reseller Badge">
         </div>
 
         <!-- Navigation Columns -->
